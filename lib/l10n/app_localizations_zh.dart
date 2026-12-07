@@ -281,7 +281,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aboutChangelog => '更新日志';
 
   @override
-  String get appTitle => '蜜蜂记账';
+  String get appTitle => 'BeeCount';
 
   @override
   String get tabHome => '明细';
@@ -539,7 +539,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeSelectDate => '选择日期';
 
   @override
-  String get homeAppTitle => '蜜蜂记账';
+  String get homeAppTitle => 'BeeCount';
 
   @override
   String get homeSearch => '搜索';
@@ -839,7 +839,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get analyticsToday => '今天';
 
   @override
-  String get splashAppName => '蜜蜂记账';
+  String get splashAppName => 'BeeCount';
 
   @override
   String get splashSlogan => '一笔一蜜';
@@ -1660,7 +1660,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mineShareGenerating => '正在生成分享海报...';
 
   @override
-  String get sharePosterAppName => '蜜蜂记账';
+  String get sharePosterAppName => 'BeeCount';
 
   @override
   String get sharePosterSlogan => '一笔一蜜，记录美好生活';
@@ -4565,7 +4565,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get widgetQuickEntryDesc => '轻点中号「收支速览」左侧记支出，右侧记收入。「快速记账」整张卡都可以点按。转账可通过快捷指令打开 beecount://new?type=transfer。';
 
   @override
-  String get appName => '蜜蜂记账';
+  String get appName => 'BeeCount';
 
   @override
   String get monthSuffix => '月';
@@ -10985,7 +10985,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get aboutChangelog => '更新日誌';
 
   @override
-  String get appTitle => '蜜蜂記帳';
+  String get appTitle => 'BeeCount';
 
   @override
   String get tabHome => '明細';
@@ -11243,7 +11243,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get homeSelectDate => '選擇日期';
 
   @override
-  String get homeAppTitle => '蜜蜂記帳';
+  String get homeAppTitle => 'BeeCount';
 
   @override
   String get homeSearch => '搜尋';
@@ -11543,7 +11543,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get analyticsToday => '今天';
 
   @override
-  String get splashAppName => '蜜蜂記帳';
+  String get splashAppName => 'BeeCount';
 
   @override
   String get splashSlogan => '一筆一蜜';
@@ -12364,7 +12364,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mineShareGenerating => '正在生成分享海報...';
 
   @override
-  String get sharePosterAppName => '蜜蜂記帳';
+  String get sharePosterAppName => 'BeeCount';
 
   @override
   String get sharePosterSlogan => '一筆一蜜，記錄美好生活';
@@ -15269,7 +15269,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get widgetQuickEntryDesc => '輕點中型「收支速覽」左側記支出，右側記收入。「快速記帳」整張卡片都可以點按。轉帳可透過捷徑開啟 beecount://new?type=transfer。';
 
   @override
-  String get appName => '蜜蜂記帳';
+  String get appName => 'BeeCount';
 
   @override
   String get monthSuffix => '月';

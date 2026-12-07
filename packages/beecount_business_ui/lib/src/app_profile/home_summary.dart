@@ -1,3 +1,4 @@
+import '../shared/post_bee.dart';
 import 'package:flutter/material.dart';
 import 'package:beecount_ui/beecount_ui.dart';
 import '../shared/money.dart';
@@ -20,6 +21,7 @@ class BeeSummaryCard extends StatelessWidget {
       this.budget,
       this.style = BeeHomeSummaryStyle.full,
       this.budgetIndicator,
+      this.showMascot = true,
       this.background,
       this.hidden = false,
       this.onContextTap,
@@ -29,14 +31,15 @@ class BeeSummaryCard extends StatelessWidget {
   final String? amountLabel, currencyLabel, prefix, privacyLabel;
   final Widget? budget, background, budgetIndicator;
   final BeeHomeSummaryStyle style;
-  final bool hidden;
+  final bool hidden, showMascot;
   final VoidCallback? onContextTap, onPrivacyTap;
   @override
   Widget build(BuildContext context) => switch (style) {
         BeeHomeSummaryStyle.full => _full(context),
         BeeHomeSummaryStyle.compact => _compact(context),
         BeeHomeSummaryStyle.sliding => BeeSurface(
-            background: background,
+            background:
+                background ?? postBeeBackground(context, PostBeePose.hello),
             padding: const EdgeInsets.fromLTRB(16, 2, 16, 3),
             child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -47,7 +50,7 @@ class BeeSummaryCard extends StatelessWidget {
       };
 
   Widget _full(BuildContext context) => BeeSurface(
-      background: background,
+      background: background ?? postBeeBackground(context, PostBeePose.hello),
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 17),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         ConstrainedBox(
@@ -71,36 +74,48 @@ class BeeSummaryCard extends StatelessWidget {
                         fontSize: 11, color: Theme.of(context).hintColor))
             ])),
         const SizedBox(height: 13),
-        if (amountLabel != null)
-          Row(children: [
-            Text(amountLabel!,
-                style: TextStyle(
-                    fontSize: 12, color: Theme.of(context).hintColor)),
-            if (onPrivacyTap != null)
-              SizedBox(
-                  width: 30,
-                  height: 26,
-                  child: Semantics(
-                      button: true,
-                      label: privacyLabel,
-                      excludeSemantics: true,
-                      onTap: onPrivacyTap,
-                      child: IconButton(
-                          tooltip: privacyLabel,
-                          style: IconButton.styleFrom(padding: EdgeInsets.zero),
-                          onPressed: onPrivacyTap,
-                          icon: BeeLineIcon(hidden ? 'EyeOff' : 'Eye',
-                              size: 14, color: Theme.of(context).hintColor))))
-          ]),
-        const SizedBox(height: 6),
-        Align(
-            alignment: Alignment.centerLeft,
-            child: BeeMoney(
-                amount: amount,
-                prefix: prefix,
-                hidden: hidden,
-                size: 36,
-                lineHeight: 1.3)),
+        PostBeeAmountRow(
+            pose: PostBeePose.hello,
+            amount: hidden ? '••••' : '${prefix ?? ''}$amount',
+            showBee: showMascot,
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (amountLabel != null)
+                    Row(children: [
+                      Text(amountLabel!,
+                          style: TextStyle(
+                              fontSize: 12,
+                              color: Theme.of(context).hintColor)),
+                      if (onPrivacyTap != null)
+                        SizedBox(
+                            width: 30,
+                            height: 26,
+                            child: Semantics(
+                                button: true,
+                                label: privacyLabel,
+                                excludeSemantics: true,
+                                onTap: onPrivacyTap,
+                                child: IconButton(
+                                    tooltip: privacyLabel,
+                                    style: IconButton.styleFrom(
+                                        padding: EdgeInsets.zero),
+                                    onPressed: onPrivacyTap,
+                                    icon: BeeLineIcon(hidden ? 'EyeOff' : 'Eye',
+                                        size: 14,
+                                        color: Theme.of(context).hintColor))))
+                    ]),
+                  const SizedBox(height: 6),
+                  Align(
+                      alignment: Alignment.centerLeft,
+                      child: BeeMoney(
+                          amount: amount,
+                          prefix: prefix,
+                          hidden: hidden,
+                          size: 41,
+                          lineHeight: 1.3))
+                ])),
         const SizedBox(height: 17),
         Row(children: [
           Expanded(
@@ -168,7 +183,7 @@ class BeeSummaryCard extends StatelessWidget {
           ]));
 
   Widget _compact(BuildContext context) => BeeSurface(
-      background: background,
+      background: background ?? postBeeBackground(context, PostBeePose.hello),
       padding: const EdgeInsets.fromLTRB(18, 15, 18, 17),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         _compactContext(context),

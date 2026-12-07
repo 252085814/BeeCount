@@ -83,7 +83,11 @@ class BeeMenuButton<T> extends StatelessWidget {
 /// Matches the feedback spec: inverse surface, 14 radius, 20 icon, 13 text.
 class BeeToast extends StatelessWidget {
   const BeeToast(
-      {super.key, required this.message, this.tone = BeeTone.neutral});
+      {super.key,
+      required this.message,
+      this.leading,
+      this.tone = BeeTone.neutral});
+  final Widget? leading;
   final String message;
   final BeeTone tone;
 
@@ -120,7 +124,9 @@ class BeeToast extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  if (tone == BeeTone.busy)
+                  if (leading != null)
+                    leading!
+                  else if (tone == BeeTone.busy)
                     SizedBox(
                         width: 20,
                         height: 20,
@@ -153,12 +159,15 @@ final _activeToasts = Expando<VoidCallback>('bee-toast');
 /// One toast per overlay; the returned dismiss function is idempotent.
 VoidCallback showBeeToast(BuildContext context, String message,
     {Duration duration = const Duration(seconds: 2),
+    Widget? leading,
     BeeTone tone = BeeTone.neutral}) {
   final overlay = Overlay.of(context);
   // Capture inherited themes now; the caller may leave before the toast expires.
   final themes = InheritedTheme.capture(from: context, to: overlay.context);
   return _showBeeToast(
-      overlay, themes.wrap(BeeToast(message: message, tone: tone)), duration);
+      overlay,
+      themes.wrap(BeeToast(message: message, tone: tone, leading: leading)),
+      duration);
 }
 
 /// Global services can use the navigator overlay without a descendant context.

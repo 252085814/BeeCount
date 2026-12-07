@@ -81,6 +81,8 @@ class HomeOverview extends ConsumerWidget {
       const SizedBox(height: 5),
       BeeSummaryCard(
         style: style,
+        showMascot:
+            ref.watch(countsForLedgerProvider(id)).valueOrNull?.txCount != 0,
         budgetIndicator:
             !fullSummary && ref.watch(homeBudgetCardEnabledProvider)
                 ? HomeBudgetIndicator(

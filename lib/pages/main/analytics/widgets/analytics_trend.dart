@@ -101,6 +101,9 @@ class _AnalyticsTrendState extends State<AnalyticsTrend> {
             ]),
             const SizedBox(height: 15),
             BeeColumnChart(
+                accentColor: Theme.of(context).brightness == Brightness.dark
+                    ? const Color(0xffa2beff)
+                    : const Color(0xff4771af),
                 values: widget.data.values,
                 labels: labels,
                 valueLabels:

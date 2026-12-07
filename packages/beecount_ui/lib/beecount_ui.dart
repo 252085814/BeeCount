@@ -40,14 +40,15 @@ class BeeCardTheme extends ThemeExtension<BeeCardTheme> {
   factory BeeCardTheme.fromBrightness(Brightness brightness) =>
       brightness == Brightness.dark
           ? const BeeCardTheme(
-              canvas: Color(0xff181c20),
-              surface: Color(0xff23282e),
-              soft: Color(0xff2c3239),
-              divider: Color(0xff373e46))
+              canvas: Color(0xff17212b),
+              surface: Color(0xff222e3a),
+              soft: Color(0xff2c3943),
+              divider: Color(0xff3c4b56))
           : const BeeCardTheme(
-              canvas: Color(0xfff5f6f7),
-              surface: Colors.white,
-              soft: Color(0xfff3f4f5));
+              canvas: Color(0xfff7f7f1),
+              surface: Color(0xfffffefa),
+              soft: Color(0xfff0f1e9),
+              divider: Color(0xffdce0d9));
 
   final Color canvas;
   final Color surface;

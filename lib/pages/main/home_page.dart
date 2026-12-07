@@ -295,8 +295,8 @@ class _HomePageState extends ConsumerState<HomePage> {
                 context,
                 MaterialPageRoute(
                     builder: (_) => AnnualReportPage(initialYear: year))),
-            onBudget: () => Navigator.push(context,
-                MaterialPageRoute(builder: (_) => const BudgetPage())),
+            onBudget: () => Navigator.push(
+                context, MaterialPageRoute(builder: (_) => const BudgetPage())),
             onCloudVersion: () => Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -316,6 +316,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                   controller: _listController,
                   onDateVisibilityChanged: _onHeaderVisibilityChanged,
                   emptyWidget: BeeEmptyState(
+                    icon: const PostBee(PostBeePose.write, size: 90),
                     title: AppLocalizations.of(context).homeNoRecords,
                     message: AppLocalizations.of(context).homeNoRecordsSubtext,
                   ),

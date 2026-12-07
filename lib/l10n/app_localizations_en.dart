@@ -281,7 +281,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutChangelog => 'Changelog';
 
   @override
-  String get appTitle => 'Bee Accounting';
+  String get appTitle => 'BeeCount';
 
   @override
   String get tabHome => 'Home';
@@ -539,7 +539,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSelectDate => 'Select date';
 
   @override
-  String get homeAppTitle => 'Bee Accounting';
+  String get homeAppTitle => 'BeeCount';
 
   @override
   String get homeSearch => 'Search';
@@ -839,7 +839,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get analyticsToday => 'Today';
 
   @override
-  String get splashAppName => 'Bee Accounting';
+  String get splashAppName => 'BeeCount';
 
   @override
   String get splashSlogan => 'Record Every Drop';

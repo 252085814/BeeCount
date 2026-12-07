@@ -1,3 +1,4 @@
+import '../../shared/post_bee.dart';
 import 'package:flutter/material.dart';
 import 'package:beecount_ui/beecount_ui.dart';
 import '../../shared/money.dart';
@@ -40,6 +41,7 @@ class BeeLedgerBalance extends StatelessWidget {
         final compact = box.maxWidth < 300;
         final hint = Theme.of(context).hintColor;
         return BeeSurface(
+            background: postBeeBackground(context, PostBeePose.letter),
             borderRadius: BorderRadius.circular(19),
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 13),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -79,67 +81,52 @@ class BeeLedgerBalance extends StatelessWidget {
                         icon: BeeLineIcon(hidden ? 'EyeOff' : 'Eye', size: 15)))
               ]),
               const SizedBox(height: 1),
-              Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-                Expanded(
-                    child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: BeeMoney(
+              PostBeeAmountRow(
+                  pose: PostBeePose.letter,
+                  amount: hidden ? '••••' : amount,
+                  child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (balanceLabel != null && currencyLabel != null)
+                          Text(balanceLabel!,
+                              style: TextStyle(fontSize: 11, color: hint)),
+                        BeeMoney(
                             amount: amount,
                             prefix: prefix,
-                            prefixSize: 15,
+                            prefixSize: 16,
                             color: amountColor,
                             hidden: hidden,
+                            alignment: Alignment.centerLeft,
                             lineHeight: 1.2,
-                            size: compact ? 25 : 27))),
-                const SizedBox(width: 8),
-                ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: box.maxWidth * .46),
-                    child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          if (balanceLabel != null && currencyLabel != null)
-                            Text(balanceLabel!,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                    fontSize: 9, height: 1.5, color: hint)),
-                          if (days != null && count != null)
-                            FittedBox(
-                                fit: BoxFit.scaleDown,
-                                alignment: Alignment.centerRight,
-                                child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      _stat(context, days!, daysLabel ?? ''),
-                                      Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 4),
-                                          child: Text('·',
-                                              style: TextStyle(
-                                                  fontSize: 9, color: hint))),
-                                      if (onCountTap == null)
-                                        _stat(context, count!, countLabel ?? '')
-                                      else
-                                        InkWell(
-                                            onTap: onCountTap,
-                                            child: ConstrainedBox(
-                                                constraints:
-                                                    const BoxConstraints(
-                                                        minHeight: 24),
-                                                child: Center(
-                                                    child: _stat(
-                                                        context,
-                                                        count!,
-                                                        countLabel ?? ''))))
-                                    ]))
-                          else
-                            Text(stats,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(fontSize: 10, color: hint))
-                        ]))
-              ])
+                            size: compact ? 28 : 33),
+                        if (days != null && count != null)
+                          FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    _stat(context, days!, daysLabel ?? ''),
+                                    const Padding(
+                                        padding:
+                                            EdgeInsets.symmetric(horizontal: 4),
+                                        child: Text('·')),
+                                    InkWell(
+                                        onTap: onCountTap,
+                                        child: ConstrainedBox(
+                                            constraints: const BoxConstraints(
+                                                minHeight: 24),
+                                            child: Center(
+                                                child: _stat(context, count!,
+                                                    countLabel ?? '')))),
+                                  ]))
+                        else
+                          Text(stats,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(fontSize: 10, color: hint))
+                      ])),
             ]));
       });
 

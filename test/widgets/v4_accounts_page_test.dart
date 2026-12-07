@@ -406,8 +406,13 @@ void main() {
     await tester.ensureVisible(card);
     final restore =
         find.descendant(of: card, matching: find.text(l.accountRestore));
-    await tester.ensureVisible(restore);
-    await tester.tap(restore);
+    // The illustrated summary can place the expanded row below the viewport.
+    await tester.dragUntilVisible(
+      restore.hitTestable(),
+      find.byType(Scrollable).first,
+      const Offset(0, -160),
+    );
+    await tester.tap(restore.hitTestable());
     await tester.pumpAndSettle();
     await tester
         .runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));

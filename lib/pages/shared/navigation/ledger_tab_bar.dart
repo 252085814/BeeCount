@@ -194,7 +194,19 @@ class LedgerTabBar extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.add_circle_outline, color: inactiveColor, size: 22),
+              Container(
+                  width: 32,
+                  height: 25,
+                  decoration: BoxDecoration(
+                      color: primaryColor,
+                      borderRadius: BorderRadius.circular(9)),
+                  child: Icon(Icons.add_rounded,
+                      color:
+                          ThemeData.estimateBrightnessForColor(primaryColor) ==
+                                  Brightness.light
+                              ? const Color(0xff253449)
+                              : Colors.white,
+                      size: 21)),
               const SizedBox(height: 1),
               Text(
                 l10n.tabRecord,

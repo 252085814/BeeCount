@@ -103,7 +103,7 @@ void main() {
               of: find.byType(V4PageScaffold),
               matching: find.byType(ColoredBox))
           .first);
-      expect(base.color, const Color(0xfff5f6f7));
+      expect(base.color, const Color(0xfff7f7f1));
       if (skin != 'none') {
         expect(find.byType(SkinAnimationScope), findsOneWidget);
         final scopedQuery = find.descendant(

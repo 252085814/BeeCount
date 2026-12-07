@@ -285,7 +285,7 @@ void main() {
     final amount = tester.widget<BeeMoney>(find.descendant(
         of: find.byType(BeeLedgerBalance), matching: find.byType(BeeMoney)));
     expect(amount.color, balance.amountColor);
-    expect(amount.prefixSize, 15);
+    expect(amount.prefixSize, 16);
     expect(tester.takeException(), isNull);
     await close(tester);
   });
@@ -339,7 +339,7 @@ void main() {
           File('test/fixtures/v4-profile-geometry.json').readAsStringSync())
       as Map<String, dynamic>;
   for (final values in geometry['geometry'] as List) {
-    testWidgets('紧凑余额卡对齐 HTML 字体内边距和圆角 ${values['viewport']}', (tester) async {
+    testWidgets('小邮蜂余额卡的金额、统计与图案布局 ${values['viewport']}', (tester) async {
       final dimensions =
           (values['viewport'] as String).split('x').map(double.parse).toList();
       await open(tester, size: Size(dimensions[0], dimensions[1]));
@@ -353,8 +353,8 @@ void main() {
           BorderRadius.circular((values['radius'] as num).toDouble()));
       final amount = tester.widget<BeeMoney>(
           find.descendant(of: card, matching: find.byType(BeeMoney)));
-      expect(amount.size, values['amountFont']);
-      expect(amount.prefixSize, values['prefixFont']);
+      expect(amount.size, dimensions[0] < 350 ? 28 : 33);
+      expect(amount.prefixSize, 16);
       final texts = tester.widgetList<Text>(
           find.descendant(of: card, matching: find.byType(Text)));
       expect(
@@ -368,8 +368,12 @@ void main() {
               .style
               ?.fontSize,
           values['statsLabelFont']);
-      expect(tester.getSize(card).height,
-          closeTo((values['height'] as num).toDouble(), 1));
+      final art = find.descendant(of: card, matching: find.byType(PostBee));
+      final figure = tester.getRect(art);
+      expect(figure.width, inInclusiveRange(52, 100));
+      expect(figure.left,
+          greaterThan(tester.getRect(find.byType(BeeMoney)).right));
+      expect(tester.getRect(card).contains(figure.bottomRight), isTrue);
       expect(tester.takeException(), isNull);
       await close(tester);
     });

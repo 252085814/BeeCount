@@ -571,7 +571,7 @@ abstract class AppLocalizations {
   /// The application title
   ///
   /// In en, this message translates to:
-  /// **'Bee Accounting'**
+  /// **'BeeCount'**
   String get appTitle;
 
   /// No description provided for @tabHome.
@@ -1063,7 +1063,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeAppTitle.
   ///
   /// In en, this message translates to:
-  /// **'Bee Accounting'**
+  /// **'BeeCount'**
   String get homeAppTitle;
 
   /// No description provided for @homeSearch.
@@ -1603,7 +1603,7 @@ abstract class AppLocalizations {
   /// No description provided for @splashAppName.
   ///
   /// In en, this message translates to:
-  /// **'Bee Accounting'**
+  /// **'BeeCount'**
   String get splashAppName;
 
   /// No description provided for @splashSlogan.

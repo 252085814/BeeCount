@@ -13,7 +13,7 @@ void main() {
     // outer phone width; CSS padding/font/optical track values are independent.
     final size = Size(
         (item['width'] as num).toDouble() + 2, item['width'] > 350 ? 844 : 568);
-    testWidgets('用户批准A稿：汇总字体/内边距/紧凑Tab光学高度 $size', (t) async {
+    testWidgets('小邮蜂洞察卡：汇总字体/内边距/紧凑Tab光学高度 $size', (t) async {
       t.view.physicalSize = size;
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.resetPhysicalSize);
@@ -47,7 +47,7 @@ void main() {
           of: summary,
           matching: find.byWidgetPredicate(
               (w) => w is Text && w.textSpan?.toPlainText() == '¥3,286.50'));
-      expect(t.widget<Text>(hero).style!.fontSize, item['heroFont']);
+      expect(t.widget<Text>(hero).style!.fontSize, size.width > 350 ? 41 : 33);
       expect(
           t.widget<BeeSurface>(find.byType(BeeSurface)).padding,
           EdgeInsets.fromLTRB((item['summaryPadding'] as num).toDouble(), 16,
@@ -71,6 +71,6 @@ void main() {
             .widget<LinearProgressIndicator>(
                 find.byType(LinearProgressIndicator))
             .backgroundColor,
-        const Color(0xfff3f4f5));
+        const Color(0xfff0f1e9));
   });
 }

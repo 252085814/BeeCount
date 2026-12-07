@@ -12,17 +12,9 @@
 
 ## Current assets / 现有素材
 
-The app currently contains several related brand assets. Please review them as context rather than assuming they must all remain unchanged:
+The in-app mark and launcher icons are generated from the [Little Post Bee portrait](../../packages/beecount_business_ui/assets/post_bee/hello.png). The [design prototype and character sheet](../design/little-post-bee) show the six poses in context.
 
-- [assets/logo.svg](https://github.com/TNT-Likely/BeeCount/blob/main/assets/logo.svg) — current primary logo artwork and a source for adaptive app-icon generation.
-- [assets/bee.svg](https://github.com/TNT-Likely/BeeCount/blob/main/assets/bee.svg) — bee artwork used in the app UI.
-- [assets/logo2.png](https://github.com/TNT-Likely/BeeCount/blob/main/assets/logo2.png) — raster brand image used in selected sharing and report surfaces.
-
-当前 App 中存在多份相关品牌素材，请把它们作为了解现状的参考，而不是必须全部沿用的限制：
-
-- [assets/logo.svg](https://github.com/TNT-Likely/BeeCount/blob/main/assets/logo.svg)：当前主要 Logo 图形，也是 Adaptive App Icon 生成的几何源。
-- [assets/bee.svg](https://github.com/TNT-Likely/BeeCount/blob/main/assets/bee.svg)：App 界面中使用的蜜蜂图形。
-- [assets/logo2.png](https://github.com/TNT-Likely/BeeCount/blob/main/assets/logo2.png)：部分分享和年度报告场景使用的位图品牌素材。
+当前应用主标及桌面图标均从[小邮蜂挥手原图](../../packages/beecount_business_ui/assets/post_bee/hello.png)生成。[设计稿与角色图集](../design/little-post-bee)可用于后续迭代。原版 [logo.svg](../../assets/logo.svg) 与 [bee.svg](../../assets/bee.svg) 保留为历史设计参考。
 
 ## 1. Why a refresh? / 为什么重新设计？
 

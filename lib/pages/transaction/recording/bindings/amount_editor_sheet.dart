@@ -1298,6 +1298,7 @@ class AmountEditorSheetState extends ConsumerState<AmountEditorSheet> {
             MediaQuery.viewPaddingOf(context).vertical <
         720;
     final amountCard = RecordingAmountCard(
+        categoryKey: (widget.transactionKind, widget.categoryId),
         compact: compact,
         currency: _buildCurrencyChip(context),
         symbol:

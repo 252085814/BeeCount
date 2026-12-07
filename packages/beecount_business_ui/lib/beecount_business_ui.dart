@@ -108,3 +108,4 @@ export 'src/app_profile/auth/two_factor_challenge.dart';
 export 'src/app_profile/support/promotion.dart';
 
 export 'src/transactions/transaction_row_title.dart';
+export 'src/shared/post_bee.dart';

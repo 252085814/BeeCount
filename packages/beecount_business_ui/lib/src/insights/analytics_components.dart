@@ -1,3 +1,4 @@
+import '../shared/post_bee.dart';
 import 'package:beecount_ui/beecount_ui.dart';
 import 'package:flutter/material.dart';
 export 'analytics_cards.dart';
@@ -114,8 +115,9 @@ class BeeAnalyticsSummary extends StatelessWidget {
                               fontWeight: FontWeight.w600)))
                 ]));
         final numberStart = RegExp(r'[0-9]').firstMatch(total)?.start ?? 0;
-        final heroSize = compact ? 33.0 : 37.0;
+        final heroSize = compact ? 33.0 : 41.0;
         return BeeSurface(
+            background: postBeeBackground(context, PostBeePose.inspect),
             padding: EdgeInsets.fromLTRB(inset, 16, inset, 17),
             borderRadius: BorderRadius.circular(compact ? 21 : 23),
             child: Column(
@@ -140,36 +142,52 @@ class BeeAnalyticsSummary extends StatelessWidget {
                         selector(viewLabel, onView)
                     ]),
                   const SizedBox(height: 6),
-                  Text(
-                      [
-                        totalLabel,
-                        if (ledgerLabel?.isNotEmpty ?? false) ledgerLabel!
-                      ].join(' · '),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 11, color: muted)),
-                  const SizedBox(height: 3),
-                  Semantics(
-                      label: '$totalLabel $total',
-                      excludeSemantics: true,
-                      child: FittedBox(
-                          alignment: Alignment.centerLeft,
-                          fit: BoxFit.scaleDown,
-                          child: Text.rich(
-                              TextSpan(children: [
-                                if (numberStart > 0)
-                                  TextSpan(
-                                      text: total.substring(0, numberStart),
-                                      style: TextStyle(
-                                          fontSize: compact ? 22 : 24)),
-                                TextSpan(text: total.substring(numberStart))
-                              ]),
-                              style: TextStyle(
-                                  fontSize: heroSize,
-                                  fontWeight: FontWeight.w600,
-                                  height: 1.2,
-                                  letterSpacing: -1.0)))),
-                  SizedBox(height: compact ? 17 : 20),
+                  PostBeeAmountRow(
+                      pose: PostBeePose.inspect,
+                      amount: total,
+                      motionKey: (period, selectedView),
+                      child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                                [
+                                  totalLabel,
+                                  if (ledgerLabel?.isNotEmpty ?? false)
+                                    ledgerLabel!
+                                ].join(' · '),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(fontSize: 11, color: muted)),
+                            const SizedBox(height: 3),
+                            Semantics(
+                                label: '$totalLabel $total',
+                                excludeSemantics: true,
+                                child: FittedBox(
+                                    alignment: Alignment.centerLeft,
+                                    fit: BoxFit.scaleDown,
+                                    child: Text.rich(
+                                        TextSpan(children: [
+                                          if (numberStart > 0)
+                                            TextSpan(
+                                                text: total.substring(
+                                                    0, numberStart),
+                                                style: TextStyle(
+                                                    fontSize:
+                                                        compact ? 22 : 24)),
+                                          TextSpan(
+                                              text:
+                                                  total.substring(numberStart))
+                                        ]),
+                                        style: TextStyle(
+                                            fontSize: heroSize,
+                                            fontWeight: FontWeight.w600,
+                                            height: 1.2,
+                                            letterSpacing: -1.0))))
+                          ])),
+                  const SizedBox(height: 4),
+                  const Divider(height: 1),
+                  const SizedBox(height: 9),
                   Row(children: [
                     metric(countLabel, count),
                     const SizedBox(width: 12),

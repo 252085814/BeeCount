@@ -1,3 +1,4 @@
+import '../shared/post_bee.dart';
 import 'package:beecount_ui/beecount_ui.dart';
 import 'package:flutter/material.dart';
 
@@ -118,6 +119,7 @@ class RecordingAmountCard extends StatelessWidget {
       required this.hint,
       required this.symbol,
       this.conversion,
+      this.categoryKey,
       this.compact = false});
   final Widget currency;
   final Widget ledger;
@@ -125,6 +127,7 @@ class RecordingAmountCard extends StatelessWidget {
   final String hint;
   final String symbol;
   final Widget? conversion;
+  final Object? categoryKey;
   final bool compact;
 
   @override
@@ -148,6 +151,7 @@ class RecordingAmountCard extends StatelessWidget {
                       fontWeight: FontWeight.w600)),
             ]));
     return BeeSurface(
+        background: postBeeBackground(context, PostBeePose.write),
         padding: EdgeInsets.fromLTRB(compact ? 12 : 16, compact ? 0 : 9,
             compact ? 12 : 16, compact ? 0 : 6),
         child: Column(
@@ -165,29 +169,41 @@ class RecordingAmountCard extends StatelessWidget {
                         constraints: const BoxConstraints(maxWidth: 92),
                         child: ledger),
                   ]))
-            else ...[
-              SizedBox(
-                  height: 32,
-                  child: Row(children: [
-                    currency,
-                    const SizedBox(width: 12),
-                    Expanded(child: ledger)
-                  ])),
-              SizedBox(height: 44, child: amountLine),
-            ],
-            if (!compact || conversion != null)
+            else
+              PostBeeAmountRow(
+                  pose: PostBeePose.write,
+                  amount: '$symbol$amount',
+                  motionKey: categoryKey,
+                  maxExtent: conversion == null ? null : 76,
+                  showBee: amount.length <= 12 &&
+                      MediaQuery.viewInsetsOf(context).bottom < 48,
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox(
+                            height: 32,
+                            child: Row(children: [
+                              currency,
+                              const SizedBox(width: 12),
+                              Expanded(child: ledger),
+                            ])),
+                        SizedBox(height: 44, child: amountLine),
+                        if (conversion == null)
+                          SizedBox(
+                              height: 30,
+                              child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(hint,
+                                      style: TextStyle(
+                                          fontSize: 11,
+                                          color:
+                                              Theme.of(context).hintColor)))),
+                      ])),
+            if (conversion != null)
               SizedBox(
                 height: compact ? 18 : 30,
-                child: conversion ??
-                    Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(hint,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(
-                                    fontSize: 11,
-                                    color: Theme.of(context).hintColor))),
+                child: conversion,
               ),
           ],
         ));
@@ -259,6 +275,7 @@ class RecordingCategoryTile extends StatelessWidget {
       this.selected = false,
       this.expanded = false,
       this.hasChildren = false,
+      this.tint,
       this.compact = false});
   final bool compact;
   final String label;
@@ -267,6 +284,7 @@ class RecordingCategoryTile extends StatelessWidget {
   final bool selected;
   final bool expanded;
   final bool hasChildren;
+  final Color? tint;
 
   static const _iconExtent = 34.0;
   static const _labelGap = 4.0;
@@ -332,7 +350,15 @@ class RecordingCategoryTile extends StatelessWidget {
                           decoration: BoxDecoration(
                               color: selected
                                   ? theme.colorScheme.primary
-                                  : BeeCardTheme.of(context).soft,
+                                  : tint == null
+                                      ? BeeCardTheme.of(context).soft
+                                      : Color.alphaBlend(
+                                          tint!.withValues(
+                                              alpha: theme.brightness ==
+                                                      Brightness.dark
+                                                  ? .25
+                                                  : .19),
+                                          BeeCardTheme.of(context).surface),
                               borderRadius: BorderRadius.circular(12)),
                           child: Stack(children: [
                             Center(child: icon),
@@ -473,10 +499,7 @@ class RecordingKeypad extends StatelessWidget {
                         button: true,
                         child: Material(
                           color: op
-                              ? Color.alphaBlend(
-                                  theme.colorScheme.primary
-                                      .withValues(alpha: .12),
-                                  colors.surface)
+                              ? PostBeePose.letter.surface(context)
                               : colors.surface,
                           elevation: .3,
                           shadowColor: Colors.black.withValues(alpha: .08),

@@ -17,8 +17,10 @@ class BeeColumnChart extends StatelessWidget {
     this.onSelected,
     this.onAverage,
     this.plotHeight = 145,
+    this.accentColor,
   });
 
+  final Color? accentColor;
   final List<double> values;
   final List<String> labels, valueLabels;
   final double average, plotHeight;
@@ -31,7 +33,8 @@ class BeeColumnChart extends StatelessWidget {
   Widget build(BuildContext context) {
     assert(
         values.length == labels.length && values.length == valueLabels.length);
-    final theme = Theme.of(context), accent = theme.colorScheme.primary;
+    final theme = Theme.of(context),
+        accent = accentColor ?? theme.colorScheme.primary;
     if (values.isEmpty) return SizedBox(height: plotHeight);
     final clean = values.map((v) => v.isFinite ? v : 0.0).toList();
     final low = math.min(0.0, clean.reduce(math.min)),

@@ -1,3 +1,4 @@
+import '../shared/post_bee.dart';
 import 'package:beecount_ui/beecount_ui.dart';
 import 'package:flutter/material.dart';
 import '../shared/money.dart';
@@ -83,6 +84,7 @@ class BeeAssetOverviewCard extends StatelessWidget {
                       ]
                     ]))));
     return BeeSurface(
+        background: postBeeBackground(context, PostBeePose.coin),
         padding: const EdgeInsets.fromLTRB(21, 16, 21, 9),
         child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -111,15 +113,18 @@ class BeeAssetOverviewCard extends StatelessWidget {
                           alignment: Alignment.centerRight,
                           child: link(unitLabel!, onUnit, 'ChevronDown')))
               ]),
-              Align(
-                  alignment: Alignment.centerLeft,
-                  child: BeeMoney(
-                      amount: balance,
-                      hidden: hidden,
-                      prefix: approximate ? '≈' : null,
-                      prefixSize: 17,
-                      size: 39,
-                      lineHeight: 1.15)),
+              PostBeeAmountRow(
+                  pose: PostBeePose.coin,
+                  amount: hidden ? '••••' : balance,
+                  child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: BeeMoney(
+                          amount: balance,
+                          hidden: hidden,
+                          prefix: approximate ? '≈' : null,
+                          prefixSize: 17,
+                          size: 39,
+                          lineHeight: 1.15))),
               if (currencies.length > 1 &&
                   currency != null &&
                   onCurrency != null) ...[
@@ -136,7 +141,7 @@ class BeeAssetOverviewCard extends StatelessWidget {
                                 onSelected: (_) => onCurrency!(c.value)))
                             .toList()))
               ],
-              const SizedBox(height: 21),
+              const SizedBox(height: 9),
               IntrinsicHeight(
                   child: Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,

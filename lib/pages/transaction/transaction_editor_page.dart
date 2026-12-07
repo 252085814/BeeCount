@@ -435,15 +435,14 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
         _cardInitialDate = DateTime.now();
       });
     }
-    if (!res.continueAdding && mounted && Navigator.of(context).canPop()) {
-      Navigator.of(context).pop();
-    }
-    if (res.continueAdding && mounted) {
-      showBeeToast(
-        context,
-        AppLocalizations.of(context).transactionSavedNextCategory,
-        tone: BeeTone.success,
-      );
+    if (mounted) {
+      final l = AppLocalizations.of(context);
+      showBeeToast(context,
+          res.continueAdding ? l.transactionSavedNextCategory : l.commonSaved,
+          tone: BeeTone.success, leading: const PostBee(PostBeePose.cheer));
+      if (!res.continueAdding && Navigator.of(context).canPop()) {
+        Navigator.of(context).pop();
+      }
     }
     // 反馈：轻微触感 + 系统点击音
     HapticFeedback.lightImpact();

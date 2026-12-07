@@ -261,7 +261,8 @@ class TransferFormState extends ConsumerState<TransferForm> {
                   widget.editingTransactionId == null
                       ? l.transferCreateSuccess
                       : l.transferUpdateSuccess,
-                  tone: BeeTone.success);
+                  tone: BeeTone.success,
+                  leading: const PostBee(PostBeePose.cheer));
               widget.onTransferComplete();
               if (mounted && widget.editingTransactionId == null) {
                 setState(() {
